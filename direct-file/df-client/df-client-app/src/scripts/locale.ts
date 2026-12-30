@@ -73,10 +73,11 @@ export default class Locale {
 
     const keyPath = i18nKey.split(`.`);
     const isNum = (str: string) => {
-      return parseInt(str, 10).toString() === str;
+      return Number.parseInt(str, 10).toString() === str;
     };
     // Follow the key path, creating subjects along the way as needed
-    keyPath.reduce((localeGroup, keyPart, index, keyPath) => {
+    let localeGroup: RawLocale = this.rawLocale;
+    keyPath.forEach((keyPart, index) => {
       // Figure out if current key is a leaf, array or object
       const atLeaf = index === keyPath.length - 1;
       const atArray = !atLeaf && isNum(keyPath[index + 1]);
@@ -85,7 +86,6 @@ export default class Locale {
       // If you are at a leaf just set a value
       if (atLeaf) {
         localeGroup[keyPart] = value;
-        return {}; // Return an object to appease the typing gods
       } else {
         // If we're at an array and there's not an array in the destination, create one
         // Note: This is destructive if there is something else in the destination!
@@ -97,9 +97,9 @@ export default class Locale {
         if (atObject && typeof localeGroup[keyPart] !== `object`) {
           localeGroup[keyPart] = {};
         }
-        return localeGroup[keyPart] as RawLocale;
+        localeGroup = localeGroup[keyPart] as RawLocale;
       }
-    }, this.rawLocale);
+    });
   }
 
   toJSON() {

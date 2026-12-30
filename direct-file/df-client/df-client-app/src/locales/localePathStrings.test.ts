@@ -19,6 +19,7 @@ describe(`Locale strings links and PII`, () => {
       let translationStrings: string[] = [];
       it(`Every string in ${file} is populated correctly`, () => {
         translationStrings = getLeafStrings(langYaml);
+        expect(translationStrings.length).toBeGreaterThan(0);
       });
       it(`Every path in ${file} appears is a valid path`, () => {
         const amendedPaths = [

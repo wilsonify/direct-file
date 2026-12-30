@@ -991,8 +991,8 @@ describe(`For /dependentCareBenefitsIsComplete, a filer`, () => {
         [Path.concretePath(`/filers/*/isDisabled`, spouseId)]: createBooleanWrapper(false),
       };
       const { factGraph } = setupFactGraph(data);
-      expect(factGraph.getValue(`/showSpecialEarnedIncomeKnockoutFlowInBenefits`, null)).toBe(`true`);
       it(`dependent care benefits section is incomplete`, () => {
+        expect(factGraph.getValue(`/showSpecialEarnedIncomeKnockoutFlowInBenefits`, null)).toBe(`true`);
         expect(factGraph.getValue(`/dependentCareBenefitsIsComplete`, null)).toBe(`false`);
       });
     });
@@ -1006,8 +1006,8 @@ describe(`For /dependentCareBenefitsIsComplete, a filer`, () => {
           createBooleanWrapper(false),
       };
       const { factGraph } = setupFactGraph(data);
-      expect(factGraph.getValue(`/showSpecialEarnedIncomeKnockoutFlowInBenefits`, null)).toBe(`true`);
       it(`dependent care benefits section is complete`, () => {
+        expect(factGraph.getValue(`/showSpecialEarnedIncomeKnockoutFlowInBenefits`, null)).toBe(`true`);
         expect(factGraph.get(Path.concretePath(`/taxableDependentCare`, null)).complete.toString()).toBe(`true`);
         expect(factGraph.getValue(`/dependentCareBenefitsIsComplete`, null)).toBe(`true`);
       });

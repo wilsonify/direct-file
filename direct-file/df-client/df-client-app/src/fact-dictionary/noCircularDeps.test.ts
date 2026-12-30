@@ -1,7 +1,7 @@
 import { generateDependencyGraph } from './generate-src/dependencyGraph.js';
 import { Path } from './Path.js';
 import { facts } from './generated/facts.js';
-import { describe, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 // This dependency alway comes up circular due to how we de-alias. It would be better if we were better.
 const EXCEPTIONS = [`/formW2s/*/address`, `/form1099Rs/*/address`];
@@ -32,6 +32,7 @@ describe(`Circular facts`, () => {
         }
         currentPath = stack.pop();
       }
+      expect(visited.size).toBeGreaterThan(0);
     });
   }
 });

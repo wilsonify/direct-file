@@ -19,7 +19,7 @@ const StateTaxReminderAlertWrapper = () => {
 
   const { taxReturns, currentTaxReturnId } = useContext(TaxReturnsContext);
   const currentTaxReturn = getTaxReturnById(taxReturns, currentTaxReturnId);
-  const taxYear = currentTaxReturn?.taxYear ? currentTaxReturn.taxYear : parseInt(CURRENT_TAX_YEAR);
+  const taxYear = currentTaxReturn?.taxYear ? currentTaxReturn.taxYear : Number.parseInt(CURRENT_TAX_YEAR);
 
   if (isFetching || isFetchingStatus) {
     return <LoadingIndicator />;

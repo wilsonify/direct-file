@@ -181,7 +181,7 @@ const Screen: FC<ScreenProps> = ({
         forceUpdate();
       }
     };
-    setFacts();
+    void setFacts();
   }, [setFactActionPaths, collectionId, factGraph, saveAndPersist, forceUpdate, isReturnEditable]);
 
   // Set language facts separately to avoid unnecessarily invoking other `SetFactAction`s when the language changes
@@ -212,7 +212,7 @@ const Screen: FC<ScreenProps> = ({
       if (isDirty) await saveAndPersist();
     };
 
-    setFacts();
+    void setFacts();
   }, [setFactActionPaths, collectionId, factGraph, saveAndPersist, i18n.resolvedLanguage, isReturnEditable]);
 
   const showSummaryErrorAlert = Array.from(factValidity.values()).some((value) => value === false);

@@ -29,7 +29,7 @@ COPY packages/ ./packages/
 COPY df-static-site/src/ ./df-static-site/src/
 COPY df-static-site/public/ ./df-static-site/public/
 
-WORKDIR df-static-site/
+WORKDIR /build/df-static-site
 
 RUN npm run test:ci
 RUN npm run build

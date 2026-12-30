@@ -85,7 +85,6 @@ export function setupFactGraph(existingFacts = {}) {
 
   const tinFact = factGraph.get(Path.concretePath(`/primaryFiler`, null));
   if (!tinFact.complete) {
-    console;
     factGraph.set(Path.concretePath(`/primaryFiler/tin`, null), TinFactory(`123456789`));
     factGraph.save();
   }

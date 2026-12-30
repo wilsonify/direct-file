@@ -7,7 +7,7 @@ export const DEFAULT_TAX_DAY = `April 15, 2025`;
 // I would've just inlined a "4", but Javascript made weird choices with dates
 const APRIL_MONTH_INDEX = 3;
 // This was changed to "+ 1" when we increment the CURRENT_TAX_YEAR/taxYear
-const FILING_DEADLINE_YEAR = parseInt(CURRENT_TAX_YEAR) + 1;
+const FILING_DEADLINE_YEAR = Number.parseInt(CURRENT_TAX_YEAR) + 1;
 
 // These deadline facts + their supported renderings need to be re-evaluated.
 // https://git.irslabs.org/irslabs-prototypes/direct-file/-/issues/8045

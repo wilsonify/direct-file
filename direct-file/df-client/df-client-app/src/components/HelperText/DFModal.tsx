@@ -42,7 +42,7 @@ export const extractTags = (content: HamlTree) => {
     if (Array.isArray(content)) {
       return content.flatMap((item) => extractRecurse(Object.values(item)[0]));
     } else if (typeof content === `string`) {
-      return content.match(/<[^/>]+>/g) ?? [];
+      return content.match(/<[^/>][^/>]*>/g) ?? [];
     }
     return tags;
   };

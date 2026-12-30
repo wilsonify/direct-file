@@ -101,7 +101,7 @@ const populateValues = (
 
   const processItem = (item: SpecialObject, path: string, factGraph: FactGraph) => {
     if (typeof item === `string`) {
-      const variableMatches = item.match(/{{.*?}}/g) || [];
+      const variableMatches = item.match(/\{\{[^{}]*\}\}/g) || [];
       let isPopulated = true;
 
       for (const variable of variableMatches) {

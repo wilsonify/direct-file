@@ -12,7 +12,7 @@ import DFModal from '../../HelperText/DFModal.js';
 import { StateOrProvince } from '../../../types/StateOrProvince.js';
 import ContentDisplay from '../../ContentDisplay/index.js';
 
-const BOUNDED_NEW_LINE_CHARS_PATTERN = /^(\r?\n|\r|\n)+|(\r?\n|\r|\n)+$/g;
+const BOUNDED_NEW_LINE_CHARS_PATTERN = /^[\r\n]+|[\r\n]+$/g;
 const STREET_MAX_LENGTH = 35;
 const CITY_MAX_LENGTH = 22;
 

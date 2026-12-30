@@ -89,7 +89,7 @@ export const validateDate = (
     let selectedDate = undefined;
     try {
       selectedDate = new Date(month + `/` + day + `/` + year);
-      if (!selectedDate || isNaN(selectedDate.getTime())) {
+      if (!selectedDate || Number.isNaN(selectedDate.getTime())) {
         return `InvalidDate`;
       }
       const isLeapYear = new Date(year, 1, 29).getMonth() === 1;

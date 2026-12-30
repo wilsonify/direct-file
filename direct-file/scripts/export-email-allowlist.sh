@@ -19,7 +19,7 @@ list_file=$1
 key=$(cat "$2")
 
 ALLOWLIST=$(
-  while read -r line || [ -n "$line" ]; # -n "$line" check is ensuring we read in the last line of the file
+  while read -r line || [[ -n "$line" ]]; # -n "$line" check is ensuring we read in the last line of the file
   do
     # output line -> remove blanks and return characters -> enforce the line to be all lowercase characters
     #   -> perform HMAC-SHA256 generation with line and secret key, convert MAC to binary -> output to base64 string

@@ -5,7 +5,7 @@ import { Path } from '../flow/Path.js';
 import { Path as FGPath } from '../fact-dictionary/Path.js';
 import { prettyPrintFactGraphValues } from '../misc/factGraphPrettyPrint.js';
 
-export const pathReferencePattern = /{{(\/[^, }]+)([^\]]*?)}}/g;
+export const pathReferencePattern = /\{\{(\/[^, }]+)([^}]*?)\}\}/g;
 
 // Returns a function that takes a string and collection info and returns
 // an object with all the variables from the string and the resulting facts from the factgraph

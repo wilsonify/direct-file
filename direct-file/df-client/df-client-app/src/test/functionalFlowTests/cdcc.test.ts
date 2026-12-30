@@ -584,15 +584,14 @@ describe(`The CDCC credit`, () => {
       };
       const { factGraph } = setupFactGraph(filerWithLargeTaxBill);
 
-      expect(factGraph.get(Path.concretePath(`/qualifiedForSaverCreditWoTaxLiability`, null)).get).toBe(true);
-      expect(parseFloat(factGraph.get(Path.concretePath(`/totalTentativeTax`, null)).get.toString())).toBeGreaterThan(
-        0
-      );
-      expect(parseFloat(factGraph.get(Path.concretePath(`/totalTentativeTax`, null)).get.toString())).toBeGreaterThan(
-        parseFloat(factGraph.get(Path.concretePath(`/cdccTotalCredit`, null)).get.toString())
-      );
-
       it(`Goes to the intro to the Saver's Credit flow`, ({ task }) => {
+        expect(factGraph.get(Path.concretePath(`/qualifiedForSaverCreditWoTaxLiability`, null)).get).toBe(true);
+        expect(parseFloat(factGraph.get(Path.concretePath(`/totalTentativeTax`, null)).get.toString())).toBeGreaterThan(
+          0
+        );
+        expect(parseFloat(factGraph.get(Path.concretePath(`/totalTentativeTax`, null)).get.toString())).toBeGreaterThan(
+          parseFloat(factGraph.get(Path.concretePath(`/cdccTotalCredit`, null)).get.toString())
+        );
         expect(
           givenFacts(factGraph).atPath(`/flow/credits-and-deductions/credits/cdcc-nondep-qp-confirmation`, null, task)
         ).toRouteNextTo(`/flow/credits-and-deductions/credits/savers-credit-breather`);
@@ -606,15 +605,14 @@ describe(`The CDCC credit`, () => {
       };
       const { factGraph } = setupFactGraph(filerWithSmallTaxBill);
 
-      expect(factGraph.get(Path.concretePath(`/qualifiedForSaverCreditWoTaxLiability`, null)).get).toBe(true);
-      expect(parseFloat(factGraph.get(Path.concretePath(`/totalTentativeTax`, null)).get.toString())).toBeGreaterThan(
-        0
-      );
-      expect(
-        parseFloat(factGraph.get(Path.concretePath(`/totalTentativeTax`, null)).get.toString())
-      ).toBeLessThanOrEqual(parseFloat(factGraph.get(Path.concretePath(`/cdccTotalCredit`, null)).get.toString()));
-
       it(`Goes to a note that we won't check for additional Schedule 3 credits`, ({ task }) => {
+        expect(factGraph.get(Path.concretePath(`/qualifiedForSaverCreditWoTaxLiability`, null)).get).toBe(true);
+        expect(parseFloat(factGraph.get(Path.concretePath(`/totalTentativeTax`, null)).get.toString())).toBeGreaterThan(
+          0
+        );
+        expect(
+          parseFloat(factGraph.get(Path.concretePath(`/totalTentativeTax`, null)).get.toString())
+        ).toBeLessThanOrEqual(parseFloat(factGraph.get(Path.concretePath(`/cdccTotalCredit`, null)).get.toString()));
         expect(
           givenFacts(factGraph).atPath(`/flow/credits-and-deductions/credits/cdcc-nondep-qp-confirmation`, null, task)
         ).toRouteNextTo(`/flow/credits-and-deductions/credits/nr-credit-limit-reached`);

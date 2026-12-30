@@ -35,7 +35,7 @@ init_queue() {
   queue_url=$(awslocal sqs create-queue --queue-name "$1" --output text)
 
   # Create the destination DLQ if provided
-  if [ -n "$2" ]
+  if [[ -n "$2" ]]
   then
     echo "Creating destination DLQ '$2'"
     local destination_dlq_url
@@ -50,7 +50,7 @@ init_queue() {
   fi
 
   # If a topic ARN is given, have the SQS queue subscribe to it
-  if [ -n "$3" ]
+  if [[ -n "$3" ]]
   then
     echo "Subscribing queue '$1' to topic '$3'"
     local queue_arn subscription_arn
@@ -60,7 +60,7 @@ init_queue() {
     subscription_arn=$(awslocal sns subscribe --topic-arn "$3" --protocol sqs --notification-endpoint "$queue_arn" --attributes RawMessageDelivery=true --output text)
 
     # If a subscription DLQ is given, create it
-    if [ -n "$4" ]
+    if [[ -n "$4" ]]
     then
       echo "Creating subscription DLQ '$4'"
       local subscription_dlq_url

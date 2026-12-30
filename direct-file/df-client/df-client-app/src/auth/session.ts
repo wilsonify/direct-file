@@ -77,7 +77,7 @@ export class SessionClock {
 
   /** Attempt to contact the identity proxy to prolong the user's session. */
   extend = () => {
-    (async () => {
+    void (async () => {
       const url = `${import.meta.env.VITE_BACKEND_URL}v1/session/keep-alive`;
       try {
         await fetch(url, {

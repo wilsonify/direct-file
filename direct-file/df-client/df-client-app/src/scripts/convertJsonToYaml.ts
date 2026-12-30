@@ -25,7 +25,7 @@ function convertLocales() {
   for (const file of files.filter((file) => file.name.endsWith(`.json`))) {
     const targetName = file.name.replace(`json`, `yaml`);
 
-    import(`${LOCALE_ROOT}/${file.name}`).then((jsonLocale) =>
+    void import(`${LOCALE_ROOT}/${file.name}`).then((jsonLocale) =>
       // nosemgrep: eslint.detect-non-literal-fs-filename
       fs.writeFile(
         `${LOCALE_ROOT}/${targetName}`,

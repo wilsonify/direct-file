@@ -14,7 +14,7 @@ export type HintProps = Omit<InfoDisplayProps, 'gotoNextScreen' | `i18nKey`> & {
 // Use for short helper text that has style 'usa-hint' (slightly grayed out)
 const Hint = ({ hintId, i18nKey, collectionId }: HintProps) => {
   let hintKey = Array.isArray(i18nKey)
-    ? i18nKey.map(CommonTranslation.getNamespacedKey)
+    ? i18nKey.map((key) => CommonTranslation.getNamespacedKey(key))
     : [CommonTranslation.getNamespacedKey(i18nKey)];
   const { i18n } = useTranslation();
   /* currently hints are all paths or keys that have

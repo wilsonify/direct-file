@@ -1,5 +1,6 @@
 import { Workbook } from 'exceljs';
 import fs from 'fs';
+import path from 'path';
 import yaml from 'js-yaml';
 const logger = console;
 
@@ -26,10 +27,10 @@ class Locale {
     const keyPath = i18nKey.split(`.`);
 
     // Follow the key path, creating subjects along the way as needed
-    keyPath.reduce((localeGroup, keyPart, index) => {
+    let localeGroup: RawLocale = this.rawLocale;
+    keyPath.forEach((keyPart, index) => {
       if (index === keyPath.length - 1) {
         localeGroup[keyPart] = value;
-        return {}; // Return an object to appease the typing gods
       } else {
         if (typeof localeGroup[keyPart] !== `object`) {
           // TODO: Identify when arrays should be initialized instead
@@ -37,9 +38,9 @@ class Locale {
         }
 
         // console.log(`Continuing to iterate`);
-        return localeGroup[keyPart] as RawLocale;
+        localeGroup = localeGroup[keyPart] as RawLocale;
       }
-    }, this.rawLocale);
+    });
   }
 
   toJSON() {
@@ -56,10 +57,15 @@ function main() {
     throw new Error(`You must specify a path to the worksheet you want to import`);
   }
 
+  const resolvedWorksheetPath = path.resolve(translationWorksheetPath);
+  if (!resolvedWorksheetPath.startsWith(path.resolve(`.`) + path.sep)) {
+    throw new Error(`The worksheet path must be inside the current directory`);
+  }
+
   const locale = new Locale(rawLocaleEs as RawLocale);
 
   const workbook = new Workbook();
-  workbook.xlsx.readFile(translationWorksheetPath).then(() => {
+  workbook.xlsx.readFile(resolvedWorksheetPath).then(() => {
     workbook.eachSheet((sheet) => {
       // Ignore any non-screener copy
       if (sheet.name !== `Screener`) return;

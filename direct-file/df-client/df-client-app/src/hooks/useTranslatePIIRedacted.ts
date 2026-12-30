@@ -1,7 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { TFunction } from 'i18next';
 import { CURRENT_TAX_YEAR, DEFAULT_TAX_DAY } from '../constants/taxConstants.js';
-export const variablePattern = /{{(.+?)}}/g;
+export const variablePattern = /\{\{([^{}]+?)\}\}/g;
 
 // Path key must resolve to a string translation, not a complex object
 export function redactPII(t: TFunction, path: string, stripHTMLTags: boolean, redactedContext?: object) {
@@ -22,8 +22,8 @@ export function redactPII(t: TFunction, path: string, stripHTMLTags: boolean, re
     // to ensure we protect PII we are avoiding giving this function fg access.
     // https://git.irslabs.org/irslabs-prototypes/direct-file/-/issues/5058
     '/taxYear': `${CURRENT_TAX_YEAR}`,
-    '/lastTaxYear': `${parseInt(CURRENT_TAX_YEAR) - 1}`,
-    '/nextTaxYear': `${parseInt(CURRENT_TAX_YEAR) + 1}`,
+    '/lastTaxYear': `${Number.parseInt(CURRENT_TAX_YEAR) - 1}`,
+    '/nextTaxYear': `${Number.parseInt(CURRENT_TAX_YEAR) + 1}`,
     '/defaultTaxDay': `${DEFAULT_TAX_DAY}`,
     ...redactedContext,
   };
@@ -31,7 +31,7 @@ export function redactPII(t: TFunction, path: string, stripHTMLTags: boolean, re
   const redacted = t(path, context) as string;
   if (stripHTMLTags) {
     // Strip all HTML tags from redacted but keep innertext
-    return redacted.replace(/<[^>]*>/g, ``);
+    return redacted.replace(/<[^<>]*>/g, ``);
   } else {
     return redacted;
   }

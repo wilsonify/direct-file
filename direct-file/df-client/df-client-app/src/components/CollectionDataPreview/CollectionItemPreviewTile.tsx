@@ -22,7 +22,7 @@ export const getCollectionItemContent = (i18n: i18n, collectionContext: string, 
   switch (collectionContext) {
     case CollectionDataPreviewVariant.FORM_W2: {
       const DOLLAR_FORMATTER = new Intl.NumberFormat(i18n.language, DOLLAR_FORMAT_PARAMS);
-      const formattedDollarAmount = DOLLAR_FORMATTER.format(parseInt(collection.wagesTipsOtherCompensation));
+      const formattedDollarAmount = DOLLAR_FORMATTER.format(Number.parseInt(collection.wagesTipsOtherCompensation));
       return {
         header: collection.employersAddress.nameLine,
         value3: formattedDollarAmount,
@@ -30,7 +30,7 @@ export const getCollectionItemContent = (i18n: i18n, collectionContext: string, 
     }
     case CollectionDataPreviewVariant.INTEREST_REPORT: {
       const DOLLAR_FORMATTER = new Intl.NumberFormat(i18n.language, DOLLAR_FORMAT_PARAMS);
-      const dollarValue = collection.box1 ? parseInt(collection.box1) : 0;
+      const dollarValue = collection.box1 ? Number.parseInt(collection.box1) : 0;
       const formattedDollarAmount = dollarValue ? DOLLAR_FORMATTER.format(dollarValue) : ``;
       return {
         header: collection.payerName,

@@ -76,7 +76,7 @@ const extractCategoriesFromPath = (
   return { subcategoryRoute, subSubCategoryRoute };
 };
 
-const DataView = () => {
+const DataViewScreen = () => {
   const flow = useFlow();
   const { factGraph } = useFactGraph();
   const { submissionStatus } = useContext(SubmissionStatusContext);
@@ -369,4 +369,4 @@ const DataView = () => {
   );
 };
 
-export default DataView;
+export default DataViewScreen;

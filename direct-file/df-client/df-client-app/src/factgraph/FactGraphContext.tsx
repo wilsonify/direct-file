@@ -82,7 +82,7 @@ export const FactGraphContextProvider = ({
     globalThis.loadFactGraph = (factGraphJson: string | object) => {
       const factObject = typeof factGraphJson === `string` ? JSON.parse(factGraphJson) : factGraphJson;
       const url = `${import.meta.env.VITE_BACKEND_URL}v1/taxreturns/${currentTaxReturnId}`;
-      save(url, { body: { facts: factObject } }).then(() => {
+      void save(url, { body: { facts: factObject } }).then(() => {
         window.location.reload();
       });
     };
@@ -108,7 +108,7 @@ export const FactGraphContextProvider = ({
       };
       if (import.meta.env.VITE_ENABLE_FLAMINGO_TELESCOPE === `true`) {
         // This is large and only for dev debug so we only load it when explicitly requested
-        import(`../fact-dictionary/generated/facts.js`).then(({ facts }) => {
+        void import(`../fact-dictionary/generated/facts.js`).then(({ facts }) => {
           globalThis.rawFacts = facts;
         });
       }

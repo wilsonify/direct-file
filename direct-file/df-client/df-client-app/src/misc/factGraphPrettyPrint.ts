@@ -66,7 +66,7 @@ export function prettyPrintFactGraphValues(
       }
       case `class gov.irs.factgraph.types.UsPhoneNumber`: {
         const cleaned = (`` + data.get.toString()).replace(/\D/g, ``);
-        const match = cleaned.match(/^(1|)?(\d{3})(\d{3})(\d{4})$/);
+        const match = cleaned.match(/^(1)?(\d{3})(\d{3})(\d{4})$/);
         if (match) {
           output = `(` + match[2] + `) ` + match[3] + `-` + match[4];
         }

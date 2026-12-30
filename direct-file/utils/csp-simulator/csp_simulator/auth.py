@@ -5,6 +5,7 @@ Endpoints for login/logout (SADI) and profile services (SADI IDPs).
 __all__ = "auth_bp"
 
 import uuid
+import urllib.parse
 
 import flask
 
@@ -40,7 +41,14 @@ def login():
         flask.session[auth_bp.ial_property] = user_info.ial
 
         if next_url := flask.request.args.get("next"):
-            return flask.redirect(next_url)
+            parsed_next = urllib.parse.urlsplit(next_url)
+            if (
+                not parsed_next.scheme
+                and not parsed_next.netloc
+                and next_url.startswith("/")
+                and not next_url.startswith("//")
+            ):
+                return flask.redirect(next_url)
 
         return flask.redirect(auth_bp.client_base_path)
     return f"""

@@ -18,7 +18,6 @@ From the repo root, call with
 import sys
 from abc import ABC, abstractmethod
 from dataclasses import dataclass
-from functools import cache
 from pathlib import Path
 from typing import TextIO
 
@@ -109,7 +108,6 @@ class Project(ABC):
 
 @dataclass(frozen=True)
 class MavenProject(Project):
-    @cache
     def find_all_test_files(self, parent_dir: Path) -> list[Path]:
         """Find all tests and test support files."""
         project_root = parent_dir / self.child_dir
@@ -130,7 +128,6 @@ class MavenProject(Project):
 
 @dataclass(frozen=True)
 class NPMProject(Project):
-    @cache
     def find_all_files(self, parent_dir: Path) -> list[Path]:
         """Find all source and test files."""
         project_root = parent_dir / self.child_dir
@@ -151,7 +148,6 @@ class NPMProject(Project):
 
 @dataclass(frozen=True)
 class SBTProject(Project):
-    @cache
     def find_all_test_files(self, parent_dir: Path) -> list[Path]:
         """Find all tests and test support files."""
         project_root = parent_dir / self.child_dir

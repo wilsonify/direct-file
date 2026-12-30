@@ -2,6 +2,7 @@
 import ExcelJS from 'exceljs';
 import { parseArgs } from 'node:util';
 import fs from 'fs';
+import path from 'path';
 import yaml from 'js-yaml';
 
 import flowNodes from '../flow/flow.js'; // TODO: figure out how use FlowConfig instead
@@ -457,9 +458,13 @@ export function exportLocalesAsWorkbook({
 }
 
 function loadListFromFilePath(screenListPath: string) {
+  const resolvedScreenListPath = path.resolve(screenListPath);
+  if (!resolvedScreenListPath.startsWith(path.resolve(`.`) + path.sep)) {
+    throw new Error(`The screen list path must be inside the current directory`);
+  }
   // nosemgrep: eslint.detect-non-literal-fs-filename
   return fs
-    .readFileSync(screenListPath, `utf-8`)
+    .readFileSync(resolvedScreenListPath, `utf-8`)
     .split(/\s+/g)
     .map(normalizeCopy) // Make sure any weird whitespace characters are properly stripped
     .filter((path) => path.length > 0);

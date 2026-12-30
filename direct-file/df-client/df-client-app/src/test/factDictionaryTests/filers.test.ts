@@ -704,8 +704,10 @@ describe(`Basic filer info`, () => {
     expect(factGraph2.get(Path.concretePath(`/primaryFiler/isTinUnique`, null)).get).toBe(false);
   });
 
-  const { factGraph: factGraph3 } = setupFactGraph({});
-  expect(factGraph3.get(Path.concretePath(`/primaryFiler/hasTin`, null)).get).toBe(false);
+  it(`primary filer has no tin by default`, () => {
+    const { factGraph: factGraph3 } = setupFactGraph({});
+    expect(factGraph3.get(Path.concretePath(`/primaryFiler/hasTin`, null)).get).toBe(false);
+  });
 });
 
 describe(`About You`, () => {

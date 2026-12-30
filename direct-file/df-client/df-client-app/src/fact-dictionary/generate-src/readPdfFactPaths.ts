@@ -131,5 +131,5 @@ export function readPdfFactPaths(): Path[] {
     }
   }
 
-  return [...factPaths.values()].sort() as Path[];
+  return [...factPaths.values()].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0)) as Path[];
 }

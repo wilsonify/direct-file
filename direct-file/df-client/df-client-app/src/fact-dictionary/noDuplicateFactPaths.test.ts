@@ -1,5 +1,5 @@
 import { wrappedFacts } from './generated/wrappedFacts.js';
-import { describe, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 // Modules don't exist at runtime. On the FE these modules are combined within readRawFacts.ts. This means that if we
 // have the same path in multiple modules one of them will be overwritten. To prevent this scenario we added this test.
@@ -17,5 +17,6 @@ describe(`The fact graph`, () => {
     if (errors.length) {
       throw new Error(`Duplicate fact found for ${errors.join(`, `)}`);
     }
+    expect(errors).toHaveLength(0);
   });
 });

@@ -239,7 +239,7 @@ export const DatePicker = (() => <></>) as FlowNodeConstructor<`DatePicker`, Dat
 export const Address = (() => <></>) as FlowNodeConstructor<`Address`, AddressFactDeclaration>;
 export const BankAccount = (() => <></>) as FlowNodeConstructor<`BankAccount`, FactDeclaration>;
 export const PhoneNumber = (() => <></>) as FlowNodeConstructor<`PhoneNumber`, FactDeclaration>;
-export const Boolean = (() => <></>) as FlowNodeConstructor<`Boolean`, BooleanFactDeclaration>;
+export const BooleanFact = (() => <></>) as FlowNodeConstructor<`Boolean`, BooleanFactDeclaration>;
 export const MultiEnum = (() => <></>) as FlowNodeConstructor<`MultiEnum`, MultiEnumFactDeclaration>;
 export const Tin = (() => <></>) as FlowNodeConstructor<`Tin`, FactDeclaration>;
 export const Enum = (() => <></>) as FlowNodeConstructor<`Enum`, EnumFactDeclaration>;
@@ -303,7 +303,7 @@ export const CollectionDataPreview = (() => <></>) as FlowNodeConstructor<
 export const FactTypes = {
   Address,
   BankAccount,
-  Boolean,
+  Boolean: BooleanFact,
   CollectionItemReference,
   DatePicker,
   Dollar,

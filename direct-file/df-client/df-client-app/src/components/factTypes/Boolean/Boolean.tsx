@@ -6,7 +6,7 @@ import useFact from '../../../hooks/useFact.js';
 import { ComplexFormControl } from '../../FormControl/index.js';
 import Translation from '../../Translation/index.js';
 
-const Boolean = forwardRef<HTMLInputElement, BooleanFactProps>(
+const BooleanControl = forwardRef<HTMLInputElement, BooleanFactProps>(
   (
     {
       onValidData,
@@ -106,6 +106,6 @@ const Boolean = forwardRef<HTMLInputElement, BooleanFactProps>(
   }
 );
 
-Boolean.displayName = `Boolean`;
+BooleanControl.displayName = `Boolean`;
 
-export default Boolean;
+export default BooleanControl;

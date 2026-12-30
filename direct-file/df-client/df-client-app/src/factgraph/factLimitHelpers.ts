@@ -8,14 +8,14 @@ export type FactStringLimit = string | undefined;
 export const getFactIntLimit = (path: Path, limitType: LimitTypes): FactLimit | undefined => {
   const factDef = wrappedFacts.find((f) => f.path === path);
   const maybeFactLimit = factDef?.writable?.limits.find((l) => l.operation === limitType);
-  return maybeFactLimit ? parseInt(maybeFactLimit.node.options.value) : undefined;
+  return maybeFactLimit ? Number.parseInt(maybeFactLimit.node.options.value) : undefined;
 };
 
 export const getFactFloatLimit = (path: Path, limitType: LimitTypes): FactLimit | undefined => {
   const factDef = wrappedFacts.find((f) => f.path === path);
   // eslint-disable-next-line eqeqeq
   const maybeFactLimit = factDef?.writable?.limits.find((l) => l.operation == limitType);
-  return maybeFactLimit ? Math.round(parseFloat(maybeFactLimit.node.options.value) * 100) / 100 : undefined;
+  return maybeFactLimit ? Math.round(Number.parseFloat(maybeFactLimit.node.options.value) * 100) / 100 : undefined;
 };
 
 // Date limits are strings in the format 2020-10-10

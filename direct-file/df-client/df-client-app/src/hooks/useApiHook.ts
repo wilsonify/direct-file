@@ -294,7 +294,7 @@ export function useSave<T>(url: string, options: WriteOptions<T> = {}): UseSaveR
   const [success, setSuccess] = useState<boolean>(false);
 
   const callSave = () => {
-    (async () => {
+    void (async () => {
       try {
         await save(url, { ...options, hooks: { setData, setLoading, setSuccess } });
       } catch (error) {
@@ -430,7 +430,7 @@ export const useFetchPdf = (): UseFetchPdfResponse => {
   const [success, setSuccess] = useState<boolean>(false);
 
   const callFetchPdf = (taxId: string) => {
-    (async () => {
+    void (async () => {
       const url = `${import.meta.env.VITE_BACKEND_URL}v1/taxreturns/${taxId}/pdf/${i18n.resolvedLanguage}`;
       try {
         await fetchPdf(url, { hooks: { setLoading, setSuccess } });

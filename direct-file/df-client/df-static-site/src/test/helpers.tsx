@@ -5,8 +5,8 @@ import { MemoryRouter } from 'react-router-dom';
 /**
  * Assist testing components which require a router or helmet provider.
  */
-export const wrapComponent = (component: ReactNode, options: { route: string } = { route: `/` }) => (
+export const wrapComponent = (component: ReactNode, options?: { route: string }) => (
   <HelmetProvider>
-    <MemoryRouter initialEntries={[options.route]}>{component}</MemoryRouter>
+    <MemoryRouter initialEntries={[options?.route ?? `/`]}>{component}</MemoryRouter>
   </HelmetProvider>
 );

@@ -114,7 +114,7 @@ for (const inputType of [`radio`, `checkbox`]) {
         const options = getAllByRole(inputType) as HTMLInputElement[];
 
         const selectedOptions = options.filter((option) => option.checked);
-        expect(selectedOptions.length).to;
+        expect(selectedOptions.length).toBe(1);
       });
     });
 

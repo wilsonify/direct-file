@@ -1,6 +1,6 @@
 import { RuleTester } from '@typescript-eslint/utils/dist/ts-eslint';
 import { noFactGraphSaveRule } from '../no-factgraph-save.js';
-import { describe, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 
 const ruleTester = new RuleTester({
   parser: require.resolve(`@typescript-eslint/parser`),
@@ -35,5 +35,6 @@ describe(`Test runner`, () => {
         },
       ],
     });
+    expect(noFactGraphSaveRule).toBeDefined();
   });
 });

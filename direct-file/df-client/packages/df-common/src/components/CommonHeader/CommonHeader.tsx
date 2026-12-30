@@ -33,7 +33,7 @@ const CommonHeader: FC<CommonHeaderProps> = ({
 
   return (
     <>
-      <div onClick={() => setExpanded(false)} className={`usa-overlay ${expanded ? `is-visible` : ``}`}></div>
+      <div role='presentation' aria-hidden='true' onClick={() => setExpanded(false)} className={`usa-overlay ${expanded ? `is-visible` : ``}`}></div>
       <div className={styles.dfHeader}>
         <DFHeader basic={true} aria-label={headerAriaLabel}>
           <div className='usa-nav-container'>
